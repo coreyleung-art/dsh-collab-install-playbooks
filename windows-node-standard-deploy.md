@@ -120,6 +120,10 @@ curl -s -X PUT http://100.120.203.20:8792/notes/mac-mini/deploy-result-<NODE> -H
 | 3 | **central-inbox 用 lite 降级** | 只写文件不注入（轮询式）| 用完整版（agentBus 注入式）|
 | 4 | **peerDeps 缺失** | CLD 启动崩 | 完整包已含依赖快照 |
 | 5 | **DSH_NODE_ID 写 .env** | bootstrap-only 崩溃 | 用 setx（Windows）/ launchctl（mac）|
+| 6 | **Windows Set-Content 写 JSON 带 BOM** | dsh dump-config JSON.parse 失败 | 必须无 BOM UTF-8 重写（python/VS Code 保存）|
+| 7 | **setx 后 explorer 不刷新** | CLD 从 explorer 继承旧环境缺新变量 | 重启 explorer / 注销重登 / 启动脚本注入 |
+| 8 | **完整包带 package/ 前缀** | Windows tar 解压兼容问题 | 扁平包（build-bundle.sh 已改：根目录直接文件）|
+| 9 | **GitHub release asset 可能传错** | 下载 4KB 假包解压失败 | 下载后校验大小（central-inbox ~4KB 正常，agent-way ~450KB），genebank 兜底 |
 
 ## 五、验收标准
 
